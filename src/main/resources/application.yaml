@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: batchstudy
+
+  batch:
+    jdbc:
+      initialize-schema: embedded
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/codetickets_db
+    #Necessario colocar jdbcUrl quando escrever com JdbcBatchItemWriterBuilder
+    jdbcUrl: jdbc:postgresql://localhost:5432/codetickets_db
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+logging:
+  level:
+    org.springframework.batch: DEBUG
+    org.springframework.jdbc: DEBUG
